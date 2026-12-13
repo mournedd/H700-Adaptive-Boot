@@ -1,0 +1,49 @@
+{
+  "detection_only": true,
+  "display_name": "TEMPLATE - blank, unpopulated",
+  "fingerprints": {
+    "panel_height": null,
+    "panel_width": null,
+    "pmic_chip_id": null,
+    "ram_mib": null,
+    "soc": null,
+    "sticks_present": null,
+    "wifi_present": null,
+    "wifi_sdio_id": null
+  },
+  "hashes": {
+    "boot0_sha256": null,
+    "boot_image_dtb_sha256": null,
+    "notes": "Fill every hash from that board's own stock image, computed with the inspector: python3 tools/adaptive_boot.py inspect <stock.img>. Never copy another board's hashes.",
+    "stock_dtb_sha256": null,
+    "sunxi_package_sha256": null
+  },
+  "how_to_add_a_board": [
+    "Copy this file to profiles/<board-id>.json and set id/display_name.",
+    "Fill fingerprints from a probe run on that board's stock firmware (android/adaptive-boot-probe.sh) plus its stock DTB.",
+    "Fill safety_class from evidence, not assumption. If PMIC family or DRAM class differs from an existing gate, give it its own gate_id.",
+    "Fill hashes from that board's stock image via the inspector.",
+    "Leave status unverified / detection_only true until: (1) a probe on real hardware matches it deterministically, (2) its own boot0 boots it, and (3) a supervised first boot reaches sys.boot_completed. Only then flip trial_eligible and set a real gate_id."
+  ],
+  "id": "example-h700-board",
+  "is_safe_fallback": false,
+  "safety_class": {
+    "dram_class": "UNKNOWN - fill in from stock boot0 provenance",
+    "gate_id": "unverified-do-not-trial",
+    "pmic_family": "UNKNOWN - fill in from the board's schematic / stock DTB / PMIC chip marking",
+    "voltage_notes": "Until pmic_family, dram_class, charge voltage/current and stock boot0 provenance are verified on hardware, this profile is DETECTION-ONLY: the matcher may report it, Tier B must never trial it, and Tier A must never rewrite a card to it."
+  },
+  "soc": null,
+  "status": "unverified",
+  "trial_eligible": false,
+  "vendor_quirks": {
+    "battery_mah": null,
+    "charge_ma": null,
+    "charge_mv": null,
+    "dispconfig": null,
+    "keylayout": null,
+    "panel_driver": null,
+    "wireless_services": null
+  },
+  "scope_note": "Blank template for possible future use only. It ships unpopulated, is detection-only, and authorises no writes, trials or lock-ins."
+}

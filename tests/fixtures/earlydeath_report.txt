@@ -1,0 +1,9 @@
+# FIXTURE EXCERPT - source: RG34XXSP-ANDROID-BOOT-REPORT-da21cb41.txt
+# Extracted slices only; not a complete log. Source filenames in header lines below.
+FB_DIAGNOSTIC_MARKER_DISABLED=1
+STARTUP_LAYOUT_VALID=1 FAT_SECTORS=262144 GPT_ENTRIES=8 DATA_FIRST=6856704 DATA_LAST=11051007
+
+12,629,12071325,-;healthd: BatteryCycleCountPath not found
+12,630,12077006,-;healthd: batteryFullChargeDesignCapacityUahPath. not found
+12,631,12099528,-;healthd: battery l=0 v=3416 t=30.0 h=2 st=2 fc=3000 chg=u
+6,632,12935390,-;binder: 1669:1669 ioctl 40046210 7fc2e16a24 returned -22

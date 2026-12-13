@@ -1,0 +1,42 @@
+# FIXTURE EXCERPT - source: RG34XXSP-ANDROID-LOGCAT-6e40370c.txt (first 40 lines only = truncated/early-death slice; full file never posted boot-completed)
+# Extracted slices only; not a complete log. Source filenames in header lines below.
+
+=== Android logcat snapshot ===
+--------- beginning of events
+01-01 00:01:02.680  1776  1776 I auditd  : type=1400 audit(0.0:181): avc: denied { read } for comm="wireless_hwinfo" name="3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+--------- beginning of main
+01-01 00:01:02.680  1776  1776 I wireless_hwinfo: type=1400 audit(0.0:181): avc: denied { read } for name="3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+01-01 00:01:02.680  1776  1776 I auditd  : type=1400 audit(0.0:182): avc: denied { open } for comm="wireless_hwinfo" path="/sys/devices/platform/soc/5311000.ehci3-controller/usb3/3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+01-01 00:01:02.680  1776  1776 I wireless_hwinfo: type=1400 audit(0.0:182): avc: denied { open } for path="/sys/devices/platform/soc/5311000.ehci3-controller/usb3/3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+01-01 00:01:02.680  1776  1776 I auditd  : type=1400 audit(0.0:183): avc: denied { search } for comm="wireless_hwinfo" name="3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+01-01 00:01:02.680  1776  1776 I wireless_hwinfo: type=1400 audit(0.0:183): avc: denied { search } for name="3-0:1.0" dev="sysfs" ino=18813 scontext=u:r:wl_info:s0 tcontext=u:object_r:sysfs_usb_device:s0 tclass=dir permissive=1
+01-01 00:01:02.681  1776  1776 D WifiHWInfo: persist.log.tag.module_info not exist, try to create it!
+01-01 00:01:02.682  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.682  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.682  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.682  1542  1932 W libc    : Unable to set property "ctl.interface_start" to "vendor.display.config@1.0::IDisplayConfig/default": error code: 0x20
+01-01 00:01:02.682  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/2/40
+01-01 00:01:02.683  1776  1776 D WifiHWInfo: read from usb path, usb_id=1d6b/1/40
+01-01 00:01:02.690  1776  1776 E WifiHWInfo: wifi_power_on error:2 No such file or directory###
+01-01 00:01:02.693  1767  1829 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+01-01 00:01:02.710  1773  1773 I cedarc  : <CedarPluginVDInit:85>: register h265 decoder success!
+01-01 00:01:02.711  1773  1773 E cedarc  : <InitVDLib:52>: [40;31mdlopen 'libawh265soft.so' fail: dlopen failed: library "libawh265soft.so" not found[0m
+01-01 00:01:02.726  1677  1677 I BufferProvider: found effect "Multichannel Downmix To Stereo" from The Android Open Source Project
+01-01 00:01:02.726  1677  1677 E AudioFlinger: Failed to add event callback
+01-01 00:01:02.727  1677  1959 I AudioFlinger: AudioFlinger's thread 0x70e6d959c0 tid=1959 ready to run
+01-01 00:01:02.727  1677  1959 W AudioFlinger: no wake lock to update, system not ready yet
+01-01 00:01:02.727  1677  1959 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+01-01 00:01:02.727  1664  1664 D audio_hw_primary: out_standby
+01-01 00:01:02.729  1677  1959 W AudioFlinger: no wake lock to update, system not ready yet
+01-01 00:01:02.730  1677  1959 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+01-01 00:01:02.730  1677  1677 V APM_AudioPolicyManager: checkAndSetVolume cannot set volume group 3 volume with force use = 0 for comm
+01-01 00:01:02.734  1677  1677 W AudioFlinger: moveEffects() bad srcOutput 0
+01-01 00:01:02.734  1677  1677 V APM_AudioPolicyManager: selectOutputForMusicEffects selected output 13
+01-01 00:01:02.734  1677  1677 V APM_AudioPolicyManager: setOutputDevices device {type:0x2,@:} delayMs 0

@@ -1,0 +1,102 @@
+# FIXTURE EXCERPT - source: RG34XXSP-ANDROID-LOGCAT.txt (run-38-style vsync timestamp failure)
+# Extracted slices only; not a complete log. Source filenames in header lines below.
+--------- beginning of main
+01-01 00:02:05.343  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.384  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 390 lines
+01-01 00:02:05.384  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.384  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.384  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+--------- beginning of events
+01-01 00:02:05.388  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 36 lines
+01-01 00:02:05.388  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.370  1888  1888 I BootAnimation: type=1400 audit(0.0:193): avc: denied { syslog_read } for scontext=u:r:bootanim:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1
+01-01 00:02:05.388  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.398  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 110 lines
+01-01 00:02:05.398  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.398  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.399  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.401  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 27 lines
+01-01 00:02:05.401  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38226046517)
+01-01 00:02:05.402  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.412  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 113 lines
+01-01 00:02:05.412  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.412  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.412  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.425  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 141 lines
+01-01 00:02:05.425  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.425  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.426  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.437  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 123 lines
+01-01 00:02:05.437  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.437  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.437  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.450  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 142 lines
+01-01 00:02:05.450  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.450  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.450  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.452  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 27 lines
+01-01 00:02:05.452  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38243377058)
+01-01 00:02:05.453  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38260691683)
+01-01 00:02:05.463  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 111 lines
+01-01 00:02:05.463  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38260691683)
+01-01 00:02:05.463  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.463  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38260691683)
+01-01 00:02:05.469  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 61 lines
+01-01 00:02:05.469  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38260691683)
+01-01 00:02:05.469  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38278011392)
+01-01 00:02:05.476  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 78 lines
+01-01 00:02:05.476  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38278011392)
+01-01 00:02:05.476  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.476  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38278011392)
+01-01 00:02:05.501  1562  1800 I chatty  : uid=1000(system) HwBinder:1562_1 identical 268 lines
+01-01 00:02:05.955  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38832306767)
+01-01 00:02:05.955  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.956  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.966  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.966  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.966  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.976  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.976  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.976  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.987  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:05.987  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:05.987  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38849625809)
+01-01 00:02:06.027  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38866946184)
+01-01 00:02:06.027  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.029  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38866946184)
+01-01 00:02:06.132  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38884270850)
+01-01 00:02:06.132  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.132  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38884270850)
+01-01 00:02:06.152  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.152  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.152  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.167  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.167  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.167  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.181  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.181  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.181  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38901590725)
+01-01 00:02:06.195  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38918912559)
+01-01 00:02:06.195  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.195  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=38918912559)
+01-01 00:02:06.585  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39473196392)
+01-01 00:02:06.585  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.585  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39473196392)
+01-01 00:02:06.598  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39473196392)
+01-01 00:02:06.598  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.598  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39473196392)
+01-01 00:02:06.610  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.610  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.610  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.623  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.623  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.623  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.636  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.636  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.636  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.648  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.648  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.648  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39490519850)
+01-01 00:02:06.661  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39507839100)
+01-01 00:02:06.661  1551  1805 E ComposerHal: failed to send onVsync: Status(EX_TRANSACTION_FAILED): 'FAILED_TRANSACTION: '
+01-01 00:02:06.661  1562  1800 W HWComposer: Ignoring duplicate VSYNC event from HWC for display 0 (t=39507839100)

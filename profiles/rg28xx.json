@@ -1,0 +1,110 @@
+{
+  "detection_only": false,
+  "display_name": "Anbernic RG28XX",
+  "fingerprints": {
+    "panel_height": 480,
+    "panel_width": 640,
+    "pmic_chip_id": "AXP2202",
+    "ram_mib": 1024,
+    "soc": "sun50iw9p1",
+    "sticks_present": false,
+    "wifi_present": false,
+    "wifi_sdio_id": null
+  },
+  "hashes": {
+    "boot0_sha256": "8d66e173337cb56efee600c0f840fd59832f2a359c287c7f12b4743d8035888b",
+    "boot_image_dtb_sha256": null,
+    "notes": "boot0 and sunxi-package hashes are the validated RG28XX stock values from the RG28XX-AnberDroid PORTING_NOTES.md (BaseOS 1.5.4). boot_image_dtb_sha256 is null because the source-built DTB in the Android boot v2 image changes per build; the builder must fill it in the emitted bundle manifest, and verification compares the two DTB locations against each other and against the bundle, not against this placeholder.",
+    "stock_dtb_sha256": "6660f087c3989d24a9df1a6cf5674f88d9855c573f7eea6c3812fde33c83717b",
+    "sunxi_package_sha256": "5e786f05147e1550927a4ba87cd3add5a88eba71ee07ac60256a50ad4cf5ecf3"
+  },
+  "id": "rg28xx",
+  "is_safe_fallback": true,
+  "safety_class": {
+    "dram_class": "h700-stock-boot0-1gib",
+    "gate_id": "h700-axp2202-v1",
+    "pmic_family": "AXP2202",
+    "voltage_notes": "Charge contract 4100 mV / 1500 mA, 3000 mAh cell. Do not trial a profile with a different charge voltage/current or PMIC family on this board."
+  },
+  "soc": "sun50iw9p1",
+  "status": "proven",
+  "trial_eligible": true,
+  "vendor_quirks": {
+    "battery_mah": 3000,
+    "charge_ma": 1500,
+    "charge_mv": 4100,
+    "dispconfig": "native 480x640 scanout, ro.sf.hwrotation=270, no 720x480 HWC override",
+    "keylayout": "soc@03000000:gpio_keys (canonical soc_03000000_gpio_keys.kl); digital D-pad + A/B/X/Y + L1/R1/L2/R2 + Start/Select/Menu; no L3/R3, no analog axes",
+    "panel_driver": "fog_fj035fhd05_v1",
+    "wireless_services": "none - no Wi-Fi/Bluetooth startup, VINTF or advertised features"
+  },
+  "editable_fields": [
+    {
+      "name": "lcd_hv_clk_phase",
+      "dtb_node": "lcd0",
+      "dtb_property": "lcd_hv_clk_phase",
+      "values": [
+        0,
+        1
+      ],
+      "signature": "vsync_timestamp_failure",
+      "notes": "Single-variable A/B flip named in the alpha.13/alpha.14 work as the next display test. The Mini-OS may only step through 'values' in order, one per boot, and must log each flip. Exact DTB node path to be confirmed against the shipped DTS before hardware use."
+    }
+  ],
+  "decision_rules": [
+    {
+      "signature": "vsync_timestamp_failure",
+      "action": "retry-with-edit",
+      "field": "lcd_hv_clk_phase"
+    }
+  ],
+  "config_variants": [
+    {
+      "id": "rg28xx-stock-timing",
+      "status": "proven",
+      "is_safe_fallback": true,
+      "trial_eligible": false,
+      "fields": {
+        "lcd_ht": 606,
+        "lcd_hbp": 66,
+        "lcd_frm": 1,
+        "lcd_hv_clk_phase": 0
+      },
+      "basis": "True stock RG28XX BaseOS DTB values (alpha.14 finding: these were the genuine stock fields; the kernel contract matching both stock bootloader stages). Designated safe fallback variant."
+    },
+    {
+      "id": "rg28xx-knulli-timing",
+      "status": "evidence-backed",
+      "is_safe_fallback": false,
+      "trial_eligible": true,
+      "fields": {
+        "lcd_ht": 586,
+        "lcd_hbp": 56,
+        "lcd_frm": 0,
+        "lcd_hv_clk_phase": 0
+      },
+      "basis": "Knulli U-Boot DTS / run-#36-style contract: the timing set the port shipped from alpha.7 to alpha.13, which booted to the launcher on hardware (run #36) with a wavy/blurry picture. A real, hardware-observed configuration - eligible to trial, not the safe fallback."
+    },
+    {
+      "id": "rg28xx-stock-timing-clkphase-alt",
+      "status": "evidence-backed",
+      "is_safe_fallback": false,
+      "trial_eligible": true,
+      "fields": {
+        "lcd_ht": 606,
+        "lcd_hbp": 66,
+        "lcd_frm": 1,
+        "lcd_hv_clk_phase": 1
+      },
+      "basis": "True-stock timing set with the single named next variable from alpha.13/alpha.14 flipped: lcd_hv_clk_phase alternative value. Single-variable A/B against rg28xx-stock-timing."
+    }
+  ],
+  "never_editable": [
+    "charge_mv",
+    "charge_ma",
+    "battery_mah",
+    "pmic_family",
+    "regulator_voltages"
+  ],
+  "scope_note": "RG28XX ONLY. This is the sole target profile of this system. The RG34XX SP is the historical Android donor for AnberDroid and is NOT a bootable target or candidate here."
+}

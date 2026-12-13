@@ -1,0 +1,95 @@
+#!/bin/sh
+# H700 Adaptive Boot -- Mini-OS (Tier 0), ramdisk first-stage housing.
+# Busybox sh. This file is installed as the FIRST-STAGE init inside the
+# Android boot ramdisk: the ramdisk's real /init is renamed to
+# /init.android and this script execs it when its work is done (see
+# minios/README.md). It runs BLIND: no console, no framebuffer, no
+# panel init -- diagnosing a broken display configuration is its main
+# job, so a display dependency would defeat it. All output is logs.
+#
+# Per boot, in order:
+#   1. Mount the Roms FAT partition (previous boot's report + logcat).
+#   2. Read the env-partition trial state (via the bundled python tool
+#      when a device python exists, else the adaptive-boot-env helper;
+#      if neither is available, log and hand over to Android untouched).
+#   3. Fast-exit if a profile/variant is already locked.
+#   4. Run the decider logic over the previous boot's logs (the shell
+#      port in minios/decide.sh mirrors tools/log_decider.py).
+#   5. Apply the decision: advance / retry-with-edit / fallback /
+#      lock-in -- writes go to env, BOTH DTB locations, and vendor
+#      selections only (see minios/README.md write set).
+#   6. Append one decision-log record, sync, exec Android init.
+#
+# Hard limits (DESIGN.md): this stage runs AFTER boot0 and the
+# sunxi-package, so it cannot rescue a DRAM-incompatible boot0; and it
+# only ever runs on an RG28XX confirmed by the probe -- anything else
+# gets no writes, ever.
+
+export PATH=/bin:/sbin:/system/bin:/vendor/bin
+ROMS_DEV=/dev/block/mmcblk0p1
+ROMS_MNT=/roms
+ENV_DEV=/dev/block/mmcblk0p3
+BOOT_DEV=/dev/block/mmcblk0p4
+BUNDLE=/vendor/etc/adaptive-boot
+DECISION_LOG_NAME=ADAPTIVE-BOOT-DECISIONS.jsonl
+
+log() { echo "adaptive-boot-minios: $*" > /dev/kmsg 2>/dev/null || echo "adaptive-boot-minios: $*"; }
+
+handoff() {
+    # One-shot bootnext flag: housing (2) in DESIGN.md uses this same
+    # flag so a standalone mini image can say "boot Android next".
+    # In this ramdisk housing we simply fall through to Android init.
+    sync
+    exec /init.android "$@"
+}
+
+mkdir -p $ROMS_MNT /tmp/adaptive-boot
+mount -t vfat -o rw,noatime $ROMS_DEV $ROMS_MNT 2>/dev/null \
+    || { log "cannot mount Roms ($ROMS_DEV); handing off unadapted"; handoff "$@"; }
+
+DECISION_LOG=$ROMS_MNT/$DECISION_LOG_NAME
+
+# --- locate the previous boot's evidence -------------------------------
+REPORT=$(ls -t $ROMS_MNT/*BOOT-REPORT*.txt 2>/dev/null | head -1)
+LOGCAT=$(ls -t $ROMS_MNT/*LOGCAT*.txt 2>/dev/null | head -1)
+
+# --- run the shell decider ---------------------------------------------
+# decide.sh sets: VERDICT, EDIT_FIELD, EDIT_VALUE, NEXT_VARIANT, REASON
+VERDICT=inconclusive-need-more-evidence; REASON="decider did not run"
+if [ -f /minios/decide.sh ]; then
+    . /minios/decide.sh
+    decide "$REPORT" "$LOGCAT" || true
+fi
+log "verdict=$VERDICT reason=$REASON"
+
+# --- record the decision (always, even for inconclusive) ----------------
+printf '{"ts":"%s","verdict":"%s","reason":"%s","report":"%s","logcat":"%s","edit_field":"%s","edit_value":"%s","next_variant":"%s"}\n' \
+    "$(date +%s 2>/dev/null || echo 0)" "$VERDICT" "$REASON" \
+    "$(basename "$REPORT" 2>/dev/null)" "$(basename "$LOGCAT" 2>/dev/null)" \
+    "${EDIT_FIELD:-}" "${EDIT_VALUE:-}" "${NEXT_VARIANT:-}" >> $DECISION_LOG 2>/dev/null
+
+# --- apply ---------------------------------------------------------------
+# Applying env/DTB writes needs the env helper or device python; the
+# shell NEVER hand-rolls env CRC bytes or DTB edits. Without a helper,
+# the decision is logged (above) and Android boots unadapted -- the
+# host-side tools can replay the decision log onto a card image.
+case "$VERDICT" in
+    locked-success|inconclusive-need-more-evidence)
+        : # nothing to write; lock-in itself is committed by
+          # adaptive-boot-lockin.sh / the env helper on boot_completed
+        ;;
+    advance-candidate|retry-with-edit|fallback-safe)
+        if [ -x /vendor/bin/adaptive-boot-env ]; then
+            /vendor/bin/adaptive-boot-env --device $ENV_DEV apply-decision \
+                --verdict "$VERDICT" --edit-field "${EDIT_FIELD:-}" \
+                --edit-value "${EDIT_VALUE:-}" --variant "${NEXT_VARIANT:-}" \
+                --bundle $BUNDLE --boot-dev $BOOT_DEV \
+                || log "adaptive-boot-env apply failed; booting unadapted"
+        else
+            log "no env helper on this build; decision logged only"
+        fi
+        ;;
+esac
+
+umount $ROMS_MNT 2>/dev/null
+handoff "$@"

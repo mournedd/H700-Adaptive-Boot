@@ -1,0 +1,30 @@
+# H700 Adaptive Boot (RG28XX only) -- init wiring.
+# Install as /vendor/etc/init/adaptive-boot.rc (see INTEGRATION.md).
+# Style follows devices/rg28xx/vendor/etc/init/rg28xx-*.rc in the
+# RG28XX-AnberDroid repo: late_start oneshot root services, started
+# from property triggers rather than run unconditionally.
+
+service adaptive-boot-probe /system/bin/sh /vendor/bin/adaptive-boot-probe.sh
+    class late_start
+    disabled
+    oneshot
+    user root
+    group root system log
+    seclabel u:r:shell:s0
+
+service adaptive-boot-lockin /system/bin/sh /vendor/bin/adaptive-boot-lockin.sh
+    class late_start
+    disabled
+    oneshot
+    user root
+    group root system log
+    seclabel u:r:shell:s0
+
+# Probe early enough that a Tier A apply decision can still reboot the
+# same boot cycle; the probe itself is read-only and display-free.
+on post-fs-data
+    start adaptive-boot-probe
+
+# boot_completed is the one success signal that locks a profile in.
+on property:sys.boot_completed=1
+    start adaptive-boot-lockin

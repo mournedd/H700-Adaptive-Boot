@@ -1,0 +1,8 @@
+# FIXTURE EXCERPT - COMPOSITE of two real boots, every line verbatim:
+#   canonical keylayout lines: RG34XXSP-ANDROID-LOGCAT-8a502c36.txt (boot that loaded soc_03000000_gpio_keys.kl)
+#   BOOT_COMPLETED lines:      RG34XXSP-ANDROID-LOGCAT-6d4d65bb.txt (boot that posted BOOT_COMPLETED)
+# No single captured file contains both lines, so the success-state fixture is assembled
+# from the two real excerpts; it is NOT presented as one boot's log.
+10-24 21:10:07.898  2224  2445 I EventHub: New device: id=2, fd=139, path='/dev/input/event0', name='soc@03000000:gpio_keys', classes=0x141, configuration='', keyLayout='/vendor/usr/keylayout/soc_03000000_gpio_keys.kl', keyCharacterMap='/system/usr/keychars/Generic.kcm', builtinKeyboard=false, 
+10-24 22:52:43.338  2154  2154 I ActivityManager: Posting BOOT_COMPLETED user #0
+10-24 22:52:43.339  2154  2205 I uc_send_user_broadcast: [0,android.intent.action.BOOT_COMPLETED]

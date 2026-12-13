@@ -1,0 +1,26 @@
+# FIXTURE EXCERPT - source: RG34XXSP-ANDROID-BOOT-REPORT-fa82b889.txt
+# Extracted slices only; not a complete log. Source filenames in header lines below.
+ 179        8    2097152 mmcblk0p8
+FB=480x640 virtual=480x1280 bpp=32 stride=1920 bytes=2457600 offsets=0,0
+FB_DIAGNOSTIC_MARKER_DISABLED=1
+STARTUP_LAYOUT_VALID=1 FAT_SECTORS=262144 GPT_ENTRIES=8 DATA_FIRST=6856704 DATA_LAST=11051007
+
+12,632,10161596,-;healthd: BatteryCycleCountPath not found
+12,633,10167250,-;healthd: batteryFullChargeDesignCapacityUahPath. not found
+12,634,10188768,-;healthd: battery l=54 v=3723 t=30.0 h=2 st=3 fc=3000 chg=
+6,635,10861059,-;binder: 1666:1666 ioctl 40046210 7ff63add04 returned -22
+ 179        8    2097152 mmcblk0p8
+FB=480x640 virtual=480x1280 bpp=32 stride=1920 bytes=2457600 offsets=0,0
+FB_DIAGNOSTIC_MARKER_DISABLED=1
+STARTUP_LAYOUT_VALID=1 FAT_SECTORS=262144 GPT_ENTRIES=8 DATA_FIRST=6856704 DATA_LAST=11051007
+
+12,627,11024805,-;healthd: BatteryCycleCountPath not found
+12,628,11030752,-;healthd: batteryFullChargeDesignCapacityUahPath. not found
+12,629,11052567,-;healthd: battery l=54 v=3679 t=30.0 h=2 st=3 fc=3000 chg=
+14,630,11096058,-;RG42_USB: Initial USB authorization setup result=0
+
+=== RG34XXSP v34 NATIVE ANDROID HANDOFF ===
+PID=1 LOG_DEVICE=/dev/mmcblk0p1
+
+=== RG34XXSP Android boot logger v7 ===
+CHECKPOINT=persistent-logger-running
