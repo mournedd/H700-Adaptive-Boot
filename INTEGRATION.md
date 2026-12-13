@@ -1,5 +1,24 @@
 # Integration — H700 Adaptive Boot into RG28XX-AnberDroid
 
+**Status (2026-12-13): WIRED AND MERGED, hardware cycle still
+unproven.** The wiring described here landed in RG28XX-AnberDroid as
+[PR #16](https://github.com/mournedd/RG28XX-AnberDroid/pull/16)
+(merge `d21a5b3`), gated behind the opt-in `--adaptive-boot` build
+flag (default OFF; normal builds are byte-identical) with the env
+state seeded **disarmed** (safe variant locked, zero trial behaviour
+until a card is deliberately armed). The user authorised the merge
+on the strength of the host test suites (90/90 AnberDroid incl. the
+compiled-helper functional tests, 24/24 here) and the
+dispatch-only build workflow. Two implementation realities replaced
+details below: the Mini-OS/helper is a freestanding static C binary
+(the ramdisk has no shell), and declared field edits are prebuilt
+variant pairs, not on-device FDT edits. The hardware protocol at the
+end still stands in full: **the self-detect + lock-in cycle is not
+proven on hardware**, and arming a card outside that protocol is not
+supported. The original hook map follows, kept for reference.
+
+---
+
 **Do not merge any of this into AnberDroid main until the RG28XX
 self-detect + lock-in cycle is proven on hardware** (protocol at the
 end). This document is the exact hook map for when that day comes.
