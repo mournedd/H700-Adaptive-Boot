@@ -1,5 +1,14 @@
 # H700 Adaptive Boot for AnberDroid
 
+> **CLOSED — hardware-tested 14 Dec 2026, abandoned by owner decision.**
+> Run #43 of RG28XX-AnberDroid (Actions 49125162128, compact 2048,
+> adaptive on, env locked/disarmed) was flashed and tested on real
+> RG28XX hardware. The device showed the RG28XX boot logo and hung
+> there. It never reached Android. The Mini-OS never handed off to
+> `/init.android`. No debugging, no arming, no Stage 2. In
+> RG28XX-AnberDroid the `adaptive_boot` flag stays OFF permanently.
+> Every build is a plain build. This repo stays as a record only.
+
 A separate, experimental companion project for the RG28XX-AnberDroid
 port (Android 11 for the Anbernic RG28XX, Allwinner H700). It makes a
 flashable image **converge on the working RG28XX configuration by
